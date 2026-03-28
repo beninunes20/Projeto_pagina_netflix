@@ -1,0 +1,443 @@
+/* Reset e variáveis */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cor-fundo: #141414;
+    --cor-netflix: #e50914;
+    --cor-text-primaria: #ffffff;
+    --cor-text-secundaria: #808080;
+    --transicao: 0.3s ease;
+    
+    /* Breakpoints */
+    --sm: 480px;
+    --md: 768px;
+    --lg: 1024px;
+    --xl: 1280px;
+    --2xl: 1536px;
+}
+
+body.light-mode {
+    --cor-fundo: #f4f4f4;
+    --cor-netflix: #e50914;
+    --cor-text-primaria: #111111;
+    --cor-text-secundaria: #5a5a5a;
+}
+
+/* Alternar modo visual */
+body.light-mode {
+    color: var(--cor-text-primaria);
+    background-color: var(--cor-fundo);
+}
+
+body.light-mode h1 {
+    background: linear-gradient(135deg, #e50914, #b91c1c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.dark-mode h1 {
+    background: linear-gradient(135deg, var(--cor-netflix), #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.light-mode .profile figcaption {
+    color: var(--cor-text-secundaria);
+}
+
+body.light-mode .profile:hover figcaption {
+    color: var(--cor-netflix);
+}
+
+
+/* Body e estilos gerais */
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-text-primaria);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: clamp(14px, 2.5vw, 16px);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Light mode */
+body.light-mode .profile {
+    color: #222; /* Links escuros */
+}
+
+body.light-mode img {
+    background: #eee; /* Fundo claro para imagens */
+    border: 1px solid #ccc; /* Borda clara */
+}
+
+body.light-mode img:hover {
+    border: 1px solid #222; /* Borda escura ao passar o mouse */
+}
+
+/* Main */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: clamp(20px, 5vw, 60px) clamp(15px, 4vw, 40px);
+    background: linear-gradient(135deg, var(--cor-fundo) 0%, var(--cor-fundo) 100%);
+}
+
+/* Heading */
+h1 {
+    font-size: clamp(1.5rem, 6vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: clamp(30px, 8vw, 80px);
+    text-align: center;
+    letter-spacing: clamp(1px, 0.5vw, 2px);
+    background: linear-gradient(135deg, var(--cor-netflix), #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    word-break: break-word;
+}
+
+/* Seção de perfis */
+section[aria-label="Perfis disponíveis"] {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* Nav profiles */
+.profiles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(12px, 3vw, 40px);
+    max-width: min(100%, 1000px);
+    width: 100%;
+    padding: 0 clamp(10px, 2vw, 20px);
+}
+
+ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+
+/* Link do perfil */
+.profile {
+    display: block;
+    text-decoration: none;
+    transition: transform var(--transicao), filter var(--transicao);
+    cursor: pointer;
+    min-width: 0;
+    will-change: transform, filter;
+}
+
+
+.profile:hover {
+    transform: scale(1.08);
+    filter: brightness(1.15);
+}
+
+.profile:active {
+    transform: scale(0.95);
+}
+
+/* Figure dentro do perfil */
+.profile figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(8px, 2vw, 18px);
+    position: relative;
+}
+
+/* Imagens dos perfis */
+.profile img {
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: clamp(70px, 100%, 170px);
+    border-radius: clamp(4px, 1vw, 12px);
+    object-fit: cover;
+    border: 2px solid transparent;
+    transition: all var(--transicao);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    will-change: transform, border-color, box-shadow;
+}
+
+.profile:hover img {
+    border-color: var(--cor-netflix);
+    box-shadow: 0 8px 25px rgba(229, 9, 20, 0.5);
+}
+
+/* Figcaption */
+.profile figcaption {
+    font-size: clamp(0.75rem, 2vw, 1.1rem);
+    color: var(--cor-text-secundaria);
+    text-align: center;
+    font-weight: 500;
+    transition: color var(--transicao);
+    word-break: break-word;
+    max-width: 100%;
+}
+
+.profile:hover figcaption {
+    color: var(--cor-netflix);
+    font-weight: 600;
+}
+
+/* Responsividade para diferentes devices */
+
+/* Celulares muito pequenos: 320px - 479px */
+@media (max-width: 479px) {
+    body {
+        font-size: 13px;
+    }
+    
+    main {
+        padding: clamp(15px, 3vw, 30px) clamp(12px, 2vw, 20px);
+    }
+
+    .profiles {
+        gap: clamp(8px, 2.5vw, 15px);
+        justify-content: center;
+    }
+
+    .profile:hover {
+        transform: scale(1.05);
+    }
+}
+
+/* Celulares e tablets pequenos: 480px - 767px */
+@media (min-width: 480px) and (max-width: 767px) {
+    main {
+        padding: clamp(20px, 4vw, 40px) clamp(15px, 3vw, 25px);
+    }
+
+    .profiles {
+        gap: clamp(12px, 3vw, 20px);
+    }
+}
+
+/* Tablets: 768px - 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+    main {
+        padding: clamp(30px, 5vw, 50px) clamp(20px, 4vw, 35px);
+    }
+
+    h1 {
+        margin-bottom: clamp(40px, 8vw, 70px);
+    }
+
+    .profiles {
+        gap: clamp(18px, 3.5vw, 30px);
+        max-width: 1100px;
+    }
+
+    .profile:hover {
+        transform: scale(1.09);
+    }
+}
+
+/* Desktops pequenos: 1024px - 1279px */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    main {
+        padding: clamp(40px, 5vw, 60px) clamp(25px, 5vw, 40px);
+    }
+
+    .profiles {
+        gap: clamp(25px, 4vw, 35px);
+        max-width: 1100px;
+    }
+}
+
+/* Desktops médios: 1280px - 1535px */
+@media (min-width: 1280px) and (max-width: 1535px) {
+    main {
+        padding: 50px 40px;
+    }
+
+    .profiles {
+        gap: 35px;
+        max-width: 1200px;
+    }
+
+    .profiles nav{
+        flex-direction: column;
+    }
+}
+
+/* Desktops grandes: 1536px+ */
+@media (min-width: 1536px) {
+    main {
+        padding: 60px 50px;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+    }
+
+    .profiles {
+        gap: 40px;
+        max-width: 1400px;
+    }
+
+    .profile img {
+        max-width: 200px;
+    }
+    
+    .profiles nav {
+        flex-direction: column;
+    }
+}
+
+/* Modo landscape em celulares */
+@media (max-height: 500px) and (orientation: landscape) {
+    main {
+        min-height: auto;
+        padding: clamp(15px, 2vh, 25px) clamp(10px, 2vw, 20px);
+    }
+
+    h1 {
+        margin-bottom: clamp(15px, 3vh, 25px);
+        font-size: clamp(1.2rem, 4vh, 2.5rem);
+    }
+
+    .profiles {
+        gap: clamp(10px, 2vw, 20px);
+    }
+}
+
+/* Suporte para dispositivos com proporções estreitas */
+@media (max-aspect-ratio: 4/3) and (max-width: 1024px) {
+    main {
+        padding: clamp(15px, 3vh, 30px) clamp(10px, 2vw, 20px);
+    }
+
+    h1 {
+        margin-bottom: clamp(20px, 4vh, 40px);
+        font-size: clamp(1.3rem, 5vh, 2.8rem);
+    }
+
+    .profiles {
+        gap: clamp(8px, 2vh, 18px);
+    }
+}
+
+/* Suporte para telas de alta densidade */
+@media (min-width: 2000px) {
+    main {
+        padding: 80px 60px;
+    }
+
+    h1 {
+        font-size: 4rem;
+        letter-spacing: 3px;
+    }
+
+    .profiles {
+        max-width: 1600px;
+        gap: 50px;
+    }
+
+    .profile img {
+        max-width: 220px;
+    }
+
+    .profile figcaption {
+        font-size: 1.3rem;
+    }
+}
+
+/* Suporte para telas ultra-wide */
+@media (min-width: 2560px) {
+    main {
+        padding: 100px 80px;
+    }
+
+    h1 {
+        font-size: 4.5rem;
+        letter-spacing: 4px;
+    }
+
+    .profiles {
+        max-width: 2000px;
+        gap: 60px;
+    }
+
+    .profile img {
+        max-width: 250px;
+    }
+
+    .profile figcaption {
+        font-size: 1.5rem;
+    }
+}
+
+/* Reduzir animações para dispositivos com movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .profile:hover {
+        transform: none;
+    }
+}
+
+/* Melhor contraste para modo dark/light system */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: var(--cor-fundo);
+    }
+}
+
+/* Suporte para touch devices */
+@media (hover: none) and (pointer: coarse) {
+    .profile {
+        padding: 8px;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+    }
+
+    .profile:active {
+        background-color: rgba(229, 9, 20, 0.1);
+        transform: scale(0.95);
+    }
+
+    .profile figcaption {
+        transition: color 0.3s ease;
+    }
+}
+
+/* Botão de alternância de tema */
+.theme-toggle-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--cor-text-primaria);
+    transition: color var(--transicao);
+}
+
+.theme-toggle-btn:hover {
+    color: var(--cor-netflix);
+}
